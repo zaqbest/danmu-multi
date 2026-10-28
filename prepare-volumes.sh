@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 准备 danmu 多实例部署（全新建）：创建 volumes、生成 .env、初始化 MySQL 三库
-# 用法：在服务器 /opt/apps/danmu/ 执行  bash prepare-volumes.sh
+# 用法：在服务器 /opt/apps/danmu-multi/ 执行  bash prepare-volumes.sh
 set -euo pipefail
 
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'; NC='\033[0m'
@@ -30,3 +30,4 @@ for v in "${VOLUMES[@]}"; do
     echo -e "  ${GREEN}[ok]${NC}   $v 已创建"
   fi
 done
+
