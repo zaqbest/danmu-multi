@@ -73,6 +73,7 @@ services:
       # - DANMUAPI_CACHE__MEMORY_DEFAULT_TTL=600
       # --- Initial administrator configuration ---
       - DANMUAPI_ADMIN__INITIAL_USER=admin
+      - DANMUAPI_ADMIN__INITIAL_PASSWORD=rikei@1234
     volumes:
       - danmu_multi_server_app_data_1:/app/config
       # Docker socket mapping - used by the one-click update feature
@@ -100,6 +101,7 @@ services:
       - DANMUAPI_DATABASE__PASSWORD=rikei@1234
       # --- Initial administrator configuration ---
       - DANMUAPI_ADMIN__INITIAL_USER=admin
+      - DANMUAPI_ADMIN__INITIAL_PASSWORD=rikei@1234
     volumes:
       - danmu_multi_server_app_data_2:/app/config
       # Docker socket mapping - used by the one-click update feature
@@ -127,6 +129,7 @@ services:
       - DANMUAPI_DATABASE__PASSWORD=rikei@1234
       # --- Initial administrator configuration ---
       - DANMUAPI_ADMIN__INITIAL_USER=admin
+      - DANMUAPI_ADMIN__INITIAL_PASSWORD=rikei@1234
     volumes:
       - danmu_multi_server_app_data_3:/app/config
       # Docker socket mapping - used by the one-click update feature
