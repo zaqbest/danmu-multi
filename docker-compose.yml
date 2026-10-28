@@ -3,6 +3,7 @@ services:
     image: registry.cn-hangzhou.aliyuncs.com/zaqbest/mysql:8.0.31
     hostname: danmu-multi-mysql
     restart: unless-stopped
+    container_name: danmu-multi-mysql
     environment:
       # !!! IMPORTANT: replace this with a strong password !!!
       MYSQL_ROOT_PASSWORD: "rikei@1234"                  # MySQL root password
