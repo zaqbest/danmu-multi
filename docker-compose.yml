@@ -42,9 +42,10 @@ services:
     networks:
       - docker-kit-network
     mem_limit: 512m
-  danmu-multi-server:
+  danmu-multi-server-1:
     image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.8.9
     restart: unless-stopped
+    container_name: danmu-multi-server-1
     environment:
       - PUID=1000
       - PGID=1000
@@ -76,13 +77,14 @@ services:
       # Docker socket mapping - used by the one-click update feature
       - /var/run/docker.sock:/var/run/docker.sock
     ports:
-      - "${DANMU_SERVER_PORT}:7768"
+      - "${DANMU_SERVER_PORT_1}:7768"
     networks:
       - docker-kit-network
     mem_limit: 384m
   danmu-multi-server-2:
     image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.8.9
     restart: unless-stopped
+    container_name: danmu-multi-server-2
     environment:
       - PUID=1000
       - PGID=1000
@@ -109,6 +111,7 @@ services:
   danmu-multi-server-3:
     image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.8.9
     restart: unless-stopped
+    container_name: danmu-multi-server-3
     environment:
       - PUID=1000
       - PGID=1000
