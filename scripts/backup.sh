@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Backup danmu-multi stack: MySQL databases (logical dump) + all Docker volumes.
-# Usage: ./backup.sh [backup_root_dir]   (default: ./backups)
+# Backup danmu-multi stack: MySQL databases (structure + data) + app config volumes.
+# The raw db_data volume is intentionally excluded — the SQL dumps are the
+# database backup. Usage: ./backup.sh [backup_root_dir]   (default: ./backups)
 set -euo pipefail
 cd "$(dirname "$0")/.."   # project root (danmu-multi/)
 
@@ -8,7 +9,6 @@ MYSQL_CONTAINER=${MYSQL_CONTAINER:-danmu-multi-mysql}
 REDIS_CONTAINER=${REDIS_CONTAINER:-danmu-multi-redis-single}
 DBS=(danmuapi1 danmuapi2 danmuapi3)
 VOLUMES=(
-  danmu_multi_server_db_data
   danmu_multi_server_app_data_1
   danmu_multi_server_app_data_2
   danmu_multi_server_app_data_3
@@ -33,7 +33,7 @@ log "Dumping databases: ${DBS[*]}"
 for db in "${DBS[@]}"; do
   docker exec "$MYSQL_CONTAINER" \
     mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" \
-      --single-transaction --routines --triggers --events --hex-blob \
+      --single-transaction --triggers --hex-blob \
       "$db" | gzip > "$DEST/mysql/$db.sql.gz"
   log "  -> mysql/$db.sql.gz ($(du -h "$DEST/mysql/$db.sql.gz" | cut -f1))"
 done
