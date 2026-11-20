@@ -43,6 +43,19 @@ services:
     networks:
       - docker-kit-network
     mem_limit: 512m
+  danmu-multi-redis-single:
+    image: registry.cn-hangzhou.aliyuncs.com/zaqbest/redis:8.8
+    hostname: danmu-multi-redis-single
+    restart: always
+    networks:
+      - docker-kit-network
+    ports:
+      - '6379:6379'
+    volumes:
+      - danmu_multi_redis-single_data:/data
+      - ./redis.conf:/usr/local/etc/redis/redis.conf:ro
+    #配置文件启动
+    command: redis-server /usr/local/etc/redis/redis.conf
   danmu-multi-server-1:
     image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.8.9
     restart: unless-stopped
@@ -64,13 +77,13 @@ services:
       # --- Cache configuration (optional) ---
       # The default hybrid mode (in-memory L1 + database L2) requires no extra service
       # Available backends: memory / redis / database / hybrid (default)
-      # - DANMUAPI_CACHE__BACKEND=redis
-      # - DANMUAPI_CACHE__REDIS_URL=redis://:your_password@redis:6379/0
-      # - DANMUAPI_CACHE__REDIS_MAX_MEMORY=256mb
-      # - DANMUAPI_CACHE__REDIS_SOCKET_TIMEOUT=30
-      # - DANMUAPI_CACHE__REDIS_SOCKET_CONNECT_TIMEOUT=5
-      # - DANMUAPI_CACHE__MEMORY_MAXSIZE=1024
-      # - DANMUAPI_CACHE__MEMORY_DEFAULT_TTL=600
+      - DANMUAPI_CACHE__BACKEND=redis
+      - DANMUAPI_CACHE__REDIS_URL=redis://:123456@danmu-multi-redis-single:6379/0
+      - DANMUAPI_CACHE__REDIS_MAX_MEMORY=256mb
+      - DANMUAPI_CACHE__REDIS_SOCKET_TIMEOUT=30
+      - DANMUAPI_CACHE__REDIS_SOCKET_CONNECT_TIMEOUT=5
+      - DANMUAPI_CACHE__MEMORY_MAXSIZE=1024
+      - DANMUAPI_CACHE__MEMORY_DEFAULT_TTL=600
       # --- Initial administrator configuration ---
       - DANMUAPI_ADMIN__INITIAL_USER=admin
       - DANMUAPI_ADMIN__INITIAL_PASSWORD=rikei@1234
@@ -83,6 +96,9 @@ services:
     networks:
       - docker-kit-network
     mem_limit: 384m
+    depends_on:
+      - danmu-multi-mysql
+      - danmu-multi-redis-single
   danmu-multi-server-2:
     image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.8.9
     restart: unless-stopped
@@ -99,6 +115,16 @@ services:
       - DANMUAPI_DATABASE__NAME=danmuapi2
       - DANMUAPI_DATABASE__USER=danmuapi
       - DANMUAPI_DATABASE__PASSWORD=rikei@1234
+      # --- Cache configuration (optional) ---
+      # The default hybrid mode (in-memory L1 + database L2) requires no extra service
+      # Available backends: memory / redis / database / hybrid (default)
+      - DANMUAPI_CACHE__BACKEND=redis
+      - DANMUAPI_CACHE__REDIS_URL=redis://:123456@danmu-multi-redis-single:6379/0
+      - DANMUAPI_CACHE__REDIS_MAX_MEMORY=256mb
+      - DANMUAPI_CACHE__REDIS_SOCKET_TIMEOUT=30
+      - DANMUAPI_CACHE__REDIS_SOCKET_CONNECT_TIMEOUT=5
+      - DANMUAPI_CACHE__MEMORY_MAXSIZE=1024
+      - DANMUAPI_CACHE__MEMORY_DEFAULT_TTL=600
       # --- Initial administrator configuration ---
       - DANMUAPI_ADMIN__INITIAL_USER=admin
       - DANMUAPI_ADMIN__INITIAL_PASSWORD=rikei@1234
@@ -111,6 +137,9 @@ services:
     networks:
       - docker-kit-network
     mem_limit: 384m
+    depends_on:
+      - danmu-multi-mysql
+      - danmu-multi-redis-single
   danmu-multi-server-3:
     image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.8.9
     restart: unless-stopped
@@ -127,6 +156,16 @@ services:
       - DANMUAPI_DATABASE__NAME=danmuapi3
       - DANMUAPI_DATABASE__USER=danmuapi
       - DANMUAPI_DATABASE__PASSWORD=rikei@1234
+      # --- Cache configuration (optional) ---
+      # The default hybrid mode (in-memory L1 + database L2) requires no extra service
+      # Available backends: memory / redis / database / hybrid (default)
+      - DANMUAPI_CACHE__BACKEND=redis
+      - DANMUAPI_CACHE__REDIS_URL=redis://:123456@danmu-multi-redis-single:6379/0
+      - DANMUAPI_CACHE__REDIS_MAX_MEMORY=256mb
+      - DANMUAPI_CACHE__REDIS_SOCKET_TIMEOUT=30
+      - DANMUAPI_CACHE__REDIS_SOCKET_CONNECT_TIMEOUT=5
+      - DANMUAPI_CACHE__MEMORY_MAXSIZE=1024
+      - DANMUAPI_CACHE__MEMORY_DEFAULT_TTL=600
       # --- Initial administrator configuration ---
       - DANMUAPI_ADMIN__INITIAL_USER=admin
       - DANMUAPI_ADMIN__INITIAL_PASSWORD=rikei@1234
@@ -139,6 +178,9 @@ services:
     networks:
       - docker-kit-network
     mem_limit: 384m
+    depends_on:
+      - danmu-multi-mysql
+      - danmu-multi-redis-single
 volumes:
   danmu_multi_server_app_data_1:
     external: true
@@ -147,6 +189,8 @@ volumes:
   danmu_multi_server_app_data_3:
     external: true
   danmu_multi_server_db_data:
+    external: true
+  danmu_multi_redis-single_data:
     external: true
 networks:
   docker-kit-network:
