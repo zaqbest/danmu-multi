@@ -46,6 +46,7 @@ services:
   danmu-multi-redis-single:
     image: registry.cn-hangzhou.aliyuncs.com/zaqbest/redis:8.8
     hostname: danmu-multi-redis-single
+    container_name: danmu-multi-redis-single
     restart: always
     networks:
       - docker-kit-network
