@@ -27,8 +27,7 @@ confirm() {
 
 confirm "Restore from $BACKUP_DIR ? This OVERWRITES current data."
 
-TAR_IMAGE=$(docker inspect "$MYSQL_CONTAINER" --format '{{.Config.Image}}' 2>/dev/null \
-  || docker inspect "$REDIS_CONTAINER" --format '{{.Config.Image}}')
+TAR_IMAGE=registry.cn-hangzhou.aliyuncs.com/zaqbest/ubuntu:22.04
 
 # ---- ensure mysql & redis are up (needed for credentials / import) ----
 log "Starting mysql & redis"

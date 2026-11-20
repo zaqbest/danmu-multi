@@ -38,10 +38,8 @@ for db in "${DBS[@]}"; do
   log "  -> mysql/$db.sql.gz ($(du -h "$DEST/mysql/$db.sql.gz" | cut -f1))"
 done
 
-# ---- 2. Volume backups (tar via an already-pulled image, no extra pull) ----
-TAR_IMAGE=$(docker inspect "$MYSQL_CONTAINER" --format '{{.Config.Image}}' 2>/dev/null \
-  || docker inspect "$REDIS_CONTAINER" --format '{{.Config.Image}}')
-log "Using image for tar: $TAR_IMAGE"
+# ---- 2. Volume backups (tar via a cached base image, no extra pull) ----
+TAR_IMAGE=registry.cn-hangzhou.aliyuncs.com/zaqbest/ubuntu:22.04
 for vol in "${VOLUMES[@]}"; do
   if docker volume inspect "$vol" >/dev/null 2>&1; then
     docker run --rm -v "$vol:/data:ro" -v "$DEST/volumes:/backup" "$TAR_IMAGE" \
