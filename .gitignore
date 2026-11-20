@@ -1,0 +1,5 @@
+# Local backup output (contains database dumps)
+backups/
+
+# Environment secrets
+.env
