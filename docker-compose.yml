@@ -57,6 +57,7 @@ services:
       - ./redis.conf:/usr/local/etc/redis/redis.conf:ro
     #配置文件启动
     command: redis-server /usr/local/etc/redis/redis.conf
+    mem_limit: 512m
   danmu-multi-server-1:
     image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.9.3
     restart: unless-stopped
