@@ -57,7 +57,7 @@ services:
     command: redis-server /usr/local/etc/redis/redis.conf
     mem_limit: 512m
   danmu-multi-server-1:
-    image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.8.9
+    image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.9.0
     restart: unless-stopped
     container_name: danmu-multi-server-1
     environment:
@@ -100,7 +100,7 @@ services:
       - danmu-multi-mysql
       - danmu-multi-redis-single
   danmu-multi-server-2:
-    image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.8.9
+    image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.9.0
     restart: unless-stopped
     container_name: danmu-multi-server-2
     environment:
@@ -141,7 +141,7 @@ services:
       - danmu-multi-mysql
       - danmu-multi-redis-single
   danmu-multi-server-3:
-    image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.8.9
+    image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.9.0
     restart: unless-stopped
     container_name: danmu-multi-server-3
     environment:
