@@ -7,8 +7,6 @@ services:
     environment:
       # !!! IMPORTANT: replace this with a strong password !!!
       MYSQL_ROOT_PASSWORD: "rikei@1234"                  # MySQL root password
-      MYSQL_USER: "danmuapi"                             # Database username
-      MYSQL_PASSWORD: "rikei@1234"                       # Database password
       TZ: "Asia/Shanghai"
     volumes:
       - danmu_multi_server_db_data:/var/lib/mysql
@@ -59,7 +57,7 @@ services:
     command: redis-server /usr/local/etc/redis/redis.conf
     mem_limit: 512m
   danmu-multi-server-1:
-    image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.9.3
+    image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.8.9
     restart: unless-stopped
     container_name: danmu-multi-server-1
     environment:
@@ -80,7 +78,7 @@ services:
       # The default hybrid mode (in-memory L1 + database L2) requires no extra service
       # Available backends: memory / redis / database / hybrid (default)
       - DANMUAPI_CACHE__BACKEND=${DANMUAPI_CACHE__BACKEND}
-      - DANMUAPI_CACHE__REDIS_URL=${DANMUAPI_CACHE__REDIS_URL}
+      - DANMUAPI_CACHE__REDIS_URL=${DANMUAPI_CACHE__REDIS_URL}/0
       - DANMUAPI_CACHE__REDIS_MAX_MEMORY=${DANMUAPI_CACHE__REDIS_MAX_MEMORY}
       - DANMUAPI_CACHE__REDIS_SOCKET_TIMEOUT=${DANMUAPI_CACHE__REDIS_SOCKET_TIMEOUT}
       - DANMUAPI_CACHE__REDIS_SOCKET_CONNECT_TIMEOUT=${DANMUAPI_CACHE__REDIS_SOCKET_CONNECT_TIMEOUT}
@@ -102,7 +100,7 @@ services:
       - danmu-multi-mysql
       - danmu-multi-redis-single
   danmu-multi-server-2:
-    image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.9.3
+    image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.8.9
     restart: unless-stopped
     container_name: danmu-multi-server-2
     environment:
@@ -121,7 +119,7 @@ services:
       # The default hybrid mode (in-memory L1 + database L2) requires no extra service
       # Available backends: memory / redis / database / hybrid (default)
       - DANMUAPI_CACHE__BACKEND=${DANMUAPI_CACHE__BACKEND}
-      - DANMUAPI_CACHE__REDIS_URL=${DANMUAPI_CACHE__REDIS_URL}
+      - DANMUAPI_CACHE__REDIS_URL=${DANMUAPI_CACHE__REDIS_URL}/1
       - DANMUAPI_CACHE__REDIS_MAX_MEMORY=${DANMUAPI_CACHE__REDIS_MAX_MEMORY}
       - DANMUAPI_CACHE__REDIS_SOCKET_TIMEOUT=${DANMUAPI_CACHE__REDIS_SOCKET_TIMEOUT}
       - DANMUAPI_CACHE__REDIS_SOCKET_CONNECT_TIMEOUT=${DANMUAPI_CACHE__REDIS_SOCKET_CONNECT_TIMEOUT}
@@ -143,7 +141,7 @@ services:
       - danmu-multi-mysql
       - danmu-multi-redis-single
   danmu-multi-server-3:
-    image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.9.3
+    image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.8.9
     restart: unless-stopped
     container_name: danmu-multi-server-3
     environment:
@@ -162,7 +160,7 @@ services:
       # The default hybrid mode (in-memory L1 + database L2) requires no extra service
       # Available backends: memory / redis / database / hybrid (default)
       - DANMUAPI_CACHE__BACKEND=${DANMUAPI_CACHE__BACKEND}
-      - DANMUAPI_CACHE__REDIS_URL=${DANMUAPI_CACHE__REDIS_URL}
+      - DANMUAPI_CACHE__REDIS_URL=${DANMUAPI_CACHE__REDIS_URL}/2
       - DANMUAPI_CACHE__REDIS_MAX_MEMORY=${DANMUAPI_CACHE__REDIS_MAX_MEMORY}
       - DANMUAPI_CACHE__REDIS_SOCKET_TIMEOUT=${DANMUAPI_CACHE__REDIS_SOCKET_TIMEOUT}
       - DANMUAPI_CACHE__REDIS_SOCKET_CONNECT_TIMEOUT=${DANMUAPI_CACHE__REDIS_SOCKET_CONNECT_TIMEOUT}
