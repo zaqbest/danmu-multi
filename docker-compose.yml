@@ -141,7 +141,7 @@ services:
       - danmu-multi-mysql
       - danmu-multi-redis-single
   danmu-multi-server-3:
-    image: registry.cn-hangzhou.aliyuncs.com/zaqbest/misaka_danmu_server:v2.9.0
+    image: ${DANMU_MULTI_SERVER_IMAGE}
     restart: unless-stopped
     container_name: danmu-multi-server-3
     environment:
