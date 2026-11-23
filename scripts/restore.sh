@@ -9,7 +9,16 @@ MYSQL_CONTAINER=${MYSQL_CONTAINER:-danmu-multi-mysql}
 REDIS_CONTAINER=${REDIS_CONTAINER:-danmu-multi-redis-single}
 SERVERS=(danmu-multi-server-1 danmu-multi-server-2)
 DBS=(danmuapi1 danmuapi2)
-COMPOSE=(docker compose)
+
+# 探测 compose 命令：优先 docker compose（V2 插件），回退 docker-compose（V1 独立二进制）
+if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then
+  COMPOSE=(docker compose)
+elif command -v docker-compose >/dev/null 2>&1; then
+  COMPOSE=(docker-compose)
+else
+  echo "未找到 docker compose 或 docker-compose 命令" >&2
+  exit 1
+fi
 
 if [[ $# -ge 1 ]]; then
   BACKUP_DIR=$1
