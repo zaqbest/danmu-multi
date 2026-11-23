@@ -7,8 +7,8 @@ cd "$(dirname "$0")/.."   # project root (danmu-multi/)
 
 MYSQL_CONTAINER=${MYSQL_CONTAINER:-danmu-multi-mysql}
 REDIS_CONTAINER=${REDIS_CONTAINER:-danmu-multi-redis-single}
-SERVERS=(danmu-multi-server-1 danmu-multi-server-2 danmu-multi-server-3)
-DBS=(danmuapi1 danmuapi2 danmuapi3)
+SERVERS=(danmu-multi-server-1 danmu-multi-server-2)
+DBS=(danmuapi1 danmuapi2)
 COMPOSE=(docker compose)
 
 if [[ $# -ge 1 ]]; then
@@ -69,7 +69,7 @@ done
 
 # ---- volume restore: app config volumes (redis is not backed up) ----
 log "Restoring app config volumes"
-for i in 1 2 3; do
+for i in 1 2; do
   restore_volume "danmu_multi_server_app_data_$i" "$BACKUP_DIR/volumes/danmu_multi_server_app_data_$i.tar.gz"
 done
 
