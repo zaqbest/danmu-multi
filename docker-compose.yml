@@ -140,47 +140,6 @@ services:
     depends_on:
       - danmu-multi-mysql
       - danmu-multi-redis-single
-  danmu-multi-server-3:
-    image: ${DANMU_MULTI_SERVER_IMAGE}
-    restart: unless-stopped
-    container_name: danmu-multi-server-3
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - UMASK=0022
-      - TZ=Asia/Shanghai
-      # --- Database connection configuration ---
-      - DANMUAPI_DATABASE__TYPE=mysql
-      - DANMUAPI_DATABASE__HOST=danmu-multi-mysql
-      - DANMUAPI_DATABASE__PORT=3306
-      - DANMUAPI_DATABASE__NAME=danmuapi3
-      - DANMUAPI_DATABASE__USER=danmuapi
-      - DANMUAPI_DATABASE__PASSWORD=rikei@1234
-      # --- Cache configuration (optional) ---
-      # The default hybrid mode (in-memory L1 + database L2) requires no extra service
-      # Available backends: memory / redis / database / hybrid (default)
-      - DANMUAPI_CACHE__BACKEND=${DANMUAPI_CACHE__BACKEND}
-      - DANMUAPI_CACHE__REDIS_URL=${DANMUAPI_CACHE__REDIS_URL}/2
-      - DANMUAPI_CACHE__REDIS_MAX_MEMORY=${DANMUAPI_CACHE__REDIS_MAX_MEMORY}
-      - DANMUAPI_CACHE__REDIS_SOCKET_TIMEOUT=${DANMUAPI_CACHE__REDIS_SOCKET_TIMEOUT}
-      - DANMUAPI_CACHE__REDIS_SOCKET_CONNECT_TIMEOUT=${DANMUAPI_CACHE__REDIS_SOCKET_CONNECT_TIMEOUT}
-      - DANMUAPI_CACHE__MEMORY_MAXSIZE=${DANMUAPI_CACHE__MEMORY_MAXSIZE}
-      - DANMUAPI_CACHE__MEMORY_DEFAULT_TTL=${DANMUAPI_CACHE__MEMORY_DEFAULT_TTL}
-      # --- Initial administrator configuration ---
-      - DANMUAPI_ADMIN__INITIAL_USER=${DANMUAPI_ADMIN__INITIAL_USER}
-      - DANMUAPI_ADMIN__INITIAL_PASSWORD=${DANMUAPI_ADMIN__INITIAL_PASSWORD}
-    volumes:
-      - danmu_multi_server_app_data_3:/app/config
-      # Docker socket mapping - used by the one-click update feature
-      - /var/run/docker.sock:/var/run/docker.sock
-    ports:
-      - "${DANMU_SERVER_PORT_3}:7768"
-    networks:
-      - docker-kit-network
-    mem_limit: 512m
-    depends_on:
-      - danmu-multi-mysql
-      - danmu-multi-redis-single
 volumes:
   danmu_multi_server_app_data_1:
     external: true
