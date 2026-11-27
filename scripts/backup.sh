@@ -31,9 +31,9 @@ fi
 log "Dumping databases: ${DBS[*]}"
 for db in "${DBS[@]}"; do
   docker exec "$MYSQL_CONTAINER" \
-    mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" \
+    sh -c "MYSQL_PWD='$MYSQL_ROOT_PASSWORD' mysqldump -uroot \
       --single-transaction --triggers --hex-blob \
-      "$db" | gzip > "$DEST/mysql/$db.sql.gz"
+      '$db'" | gzip > "$DEST/mysql/$db.sql.gz"
   log "  -> mysql/$db.sql.gz ($(du -h "$DEST/mysql/$db.sql.gz" | cut -f1))"
 done
 
@@ -41,9 +41,18 @@ done
 TAR_IMAGE=registry.cn-hangzhou.aliyuncs.com/zaqbest/ubuntu:22.04
 for vol in "${VOLUMES[@]}"; do
   if docker volume inspect "$vol" >/dev/null 2>&1; then
-    docker run --rm -v "$vol:/data:ro" -v "$DEST/volumes:/backup" "$TAR_IMAGE" \
-      sh -c "tar czf '/backup/$vol.tar.gz' -C /data ."
-    log "  -> volumes/$vol.tar.gz ($(du -h "$DEST/volumes/$vol.tar.gz" | cut -f1))"
+    if docker run --rm -v "$vol:/data:ro" -v "$DEST/volumes:/backup" "$TAR_IMAGE" \
+      sh -c "tar czf '/backup/$vol.tar.gz' -C /data ."; then
+      log "  -> volumes/$vol.tar.gz ($(du -h "$DEST/volumes/$vol.tar.gz" | cut -f1))"
+    else
+      rc=$?
+      if [ "$rc" -eq 1 ]; then
+        log "  !! volume $vol had files changed during read (tar exit 1), kept partial backup"
+      else
+        log "  !! volume $vol backup failed (tar exit $rc)"
+        exit "$rc"
+      fi
+    fi
   else
     log "  !! volume $vol not found, skipped"
   fi
