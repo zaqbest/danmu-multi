@@ -40,7 +40,7 @@ services:
       start_period: 30s
     networks:
       - docker-kit-network
-    mem_limit: 512m
+    mem_limit: ${DANMU_DB_MEM_LIMIT:-512m}
   danmu-multi-redis-single:
     image: ${DANMU_MULTI_REDIS_IMAGE}
     hostname: danmu-multi-redis-single
@@ -95,7 +95,7 @@ services:
       - "${DANMU_SERVER_PORT_1}:7768"
     networks:
       - docker-kit-network
-    mem_limit: 512m
+    mem_limit: ${DANMU_APP_MEM_LIMIT:-512m}
     depends_on:
       - danmu-multi-mysql
       - danmu-multi-redis-single
@@ -136,7 +136,7 @@ services:
       - "${DANMU_SERVER_PORT_2}:7768"
     networks:
       - docker-kit-network
-    mem_limit: 512m
+    mem_limit: ${DANMU_APP_MEM_LIMIT:-512m}
     depends_on:
       - danmu-multi-mysql
       - danmu-multi-redis-single
