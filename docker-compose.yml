@@ -12,6 +12,8 @@ services:
       - danmu_multi_server_db_data:/var/lib/mysql
       # Init scripts run once on first startup (empty data directory)
       - ./initdb:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "${DANMU_DB_PORT}:3306"
     command:
       - '--character-set-server=utf8mb4'
       - '--collation-server=utf8mb4_unicode_ci'
